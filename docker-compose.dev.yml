@@ -1,0 +1,37 @@
+# docker-compose.dev.yml  (repo root)
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: grocery-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: medusa
+      POSTGRES_DB: medusa
+    ports:
+      - "5432:5432"
+    volumes:
+      - grocery_pgdata:/var/lib/postgresql # PG 18+: mount the parent, not .../data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa -d medusa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    container_name: grocery-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - grocery_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  grocery_pgdata:
+  grocery_redisdata:

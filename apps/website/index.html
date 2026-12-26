@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolay — Türkische Lebensmittel, kinderleicht geliefert</title>
+<meta name="description" content="Kolay liefert frische türkische Lebensmittel und frisch geschnittenes Fleisch bequem zu dir nach Hause — eigenes Lager, lückenlose Kühlkette, eigene Fahrer. Bald verfügbar. / Türk lezzetleri ve taze kesilmiş et kapınızda. Çok yakında. / Turkish groceries delivered to your door. Coming soon.">
+<meta property="og:title" content="Kolay — Türkische Lebensmittel, kinderleicht geliefert">
+<meta property="og:description" content="Frisch geschnittenes Fleisch, vertraute Marken, lückenlose Kühlkette — aus unserem eigenen Lager, von unseren Fahrern. / Hijyenik, taze ve kolay.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kolaymarkt.de/">
+<meta property="og:locale" content="de_DE">
+<link rel="canonical" href="https://www.kolaymarkt.de/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --green:#0a6a4e;--green-d:#013E2F;--green-l:#e7f1ec;
+  --yellow:#FDDE09;--yellow-d:#d9bd00;
+  --ink:#10201a;--muted:#5b6b62;--bg:#f6f9f6;--card:#ffffff;
+  --line:rgba(16,35,29,.10);--line-2:rgba(16,35,29,.06);
+  --warm:#fffdf2;--gold:#8a6b00;
+  --shadow:0 1px 2px rgba(16,35,29,.04),0 12px 30px rgba(16,35,29,.06);
+  --shadow-lg:0 24px 60px rgba(1,62,47,.20);
+  --display:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --text:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--text);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+h1,h2,h3,.brand{font-family:var(--display)}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(1,62,47,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(255,255,255,.10)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;padding-left:10px}
+.brand img{height:44px;width:auto;display:block}
+
+.nav-r{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:3px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;color:rgba(255,255,255,.72);font-family:var(--text);transition:.18s}
+.lang button.active{background:var(--yellow);color:#013E2F}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;text-align:center;padding:64px 0 28px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% 10% auto;height:520px;background:
+  radial-gradient(60% 60% at 25% 20%,rgba(29,158,117,.18),transparent 70%),
+  radial-gradient(55% 55% at 80% 10%,rgba(201,138,43,.12),transparent 70%);
+  z-index:-1;filter:blur(8px)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--green-d);font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;margin-bottom:22px;box-shadow:var(--shadow)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(29,158,117,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(29,158,117,.05)}}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;margin:0 auto 18px;max-width:760px;font-weight:800;letter-spacing:-.025em}
+h1 .hl{color:var(--green-d);position:relative;white-space:nowrap}
+h1 .hl:after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.28em;background:rgba(29,158,117,.18);border-radius:4px;z-index:-1}
+.sub{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:620px;margin:0 auto 30px}
+.signup{display:flex;gap:9px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.signup button,.signup .btn{display:inline-block;text-decoration:none;padding:15px 26px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:var(--display);box-shadow:0 10px 24px rgba(15,110,86,.28);transition:.18s}
+.signup button:hover,.signup .btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(15,110,86,.34)}
+.note{font-size:13px;color:var(--muted);margin-top:14px;display:flex;gap:7px;align-items:center;justify-content:center}
+.stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:40px 0 8px;padding-top:10px}
+.stat{text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* ---------- Section scaffolding ---------- */
+section.block{padding:56px 0}
+.eyebrow{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.h2{text-align:center;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;margin:10px auto 12px;max-width:680px}
+.lead{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 40px;font-size:16px}
+
+/* ---------- Features ---------- */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
+.feat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(29,158,117,.35)}
+.feat .ico{width:48px;height:48px;border-radius:13px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px}
+.feat.hero-feat{grid-column:span 2;background:linear-gradient(135deg,#0f6e56,#1d9e75);color:#fff;border:none}
+.feat.hero-feat .ico{background:rgba(255,255,255,.18)}
+.feat.hero-feat p{color:rgba(255,255,255,.88)}
+.feat.hero-feat .tag{display:inline-block;background:rgba(255,255,255,.18);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.feat h3{margin:0 0 7px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.feat p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- How it works ---------- */
+.how{background:var(--warm);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:var(--shadow)}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;font-family:var(--display);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(15,110,86,.3)}
+.step h3{margin:14px 0 7px;font-size:18px;font-weight:700}
+.step p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* ---------- Trust band ---------- */
+.trust{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;color:var(--ink);box-shadow:var(--shadow)}
+.chip .ci{color:var(--green)}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(135deg,#013E2F,#0a6a4e);border-radius:26px;padding:54px 32px;text-align:center;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 80% 0,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.cta h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin:0 0 12px;letter-spacing:-.02em}
+.cta p{color:rgba(255,255,255,.9);max-width:520px;margin:0 auto 26px;font-size:16px}
+.cta .signup .btn{background:#fff;color:var(--green-d)}
+.cta .signup .btn:hover{background:#f3fbf7}
+.cta .note{color:rgba(255,255,255,.82)}
+
+/* ---------- Footer ---------- */
+footer{background:#013E2F;margin-top:40px;padding:44px 0 52px;color:rgba(255,255,255,.72);font-size:14px}
+.foot-grid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:#FDDE09;text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+.foot-mini{font-size:12.5px;color:rgba(255,255,255,.5);margin-top:16px;text-align:center}
+
+@media(max-width:760px){
+  .features,.steps{grid-template-columns:1fr}
+  .feat.hero-feat{grid-column:span 1}
+  .hero{padding:44px 0 16px}
+  section.block{padding:44px 0}
+  .stats{gap:22px}
+}
+.foot-legal{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.65;color:rgba(255,255,255,.7)}
+.foot-legal strong{display:inline-block;margin-bottom:4px}
+.foot-legal p{margin:0 0 10px}
+.foot-legal a{color:#fff}
+.foot-nav a{text-decoration:underline;text-underline-offset:3px}
+.foot-nav{opacity:.95}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="logo.svg" alt="Kolay"></div>
+    <div class="nav-r">
+      <div class="lang">
+        <button id="b-tr" onclick="setLang('tr')">TR</button>
+        <button id="b-de" class="active" onclick="setLang('de')">DE</button>
+        <button id="b-en" onclick="setLang('en')">ENG</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="badge"><span class="dot"></span><span data-de="Bald verfügbar — sei von Anfang an dabei" data-tr="Çok yakında — ilk günden bizimle olun" data-en="Coming soon — be there from day one">Bald verfügbar — sei von Anfang an dabei</span></span>
+
+    <h1 data-de="Türkische Lebensmittel, <span class='hl'>kinderleicht</span> zu dir geliefert."
+        data-tr="Türk lezzetleri, <span class='hl'>kolayca</span> kapınızda."
+        data-en="Turkish groceries, delivered <span class='hl'>effortlessly</span>.">Türkische Lebensmittel, <span class="hl">kinderleicht</span> zu dir geliefert.</h1>
+
+    <p class="sub"
+       data-de="Frisch geschnittenes Fleisch, vertraute Marken und alles für deinen Einkauf — hygienisch verpackt und von unseren eigenen Fahrern geliefert. Wir kümmern uns um alles: Lager, Kühlung und Lieferung."
+       data-tr="Taze kesilmiş et, tanıdık markalar ve alışverişin için her şey — hijyenik şekilde paketlenir ve kendi sürücülerimizle teslim edilir. Depo, soğuk zincir ve teslimat… hepsi bizden."
+       data-en="Freshly cut meat, familiar brands and everything for your shop — hygienically packed and delivered by our own drivers. We take care of it all: warehouse, cold chain and delivery.">Frisch geschnittenes Fleisch, vertraute Marken und alles für deinen Einkauf — hygienisch verpackt und von unseren eigenen Fahrern geliefert. Wir kümmern uns um alles: Lager, Kühlung und Lieferung.</p>
+
+    <div class="signup">
+      <a class="btn" href="mailto:info@kolaymarkt.de" data-de="Schreib uns" data-tr="Bize yazın" data-en="Write to us">Schreib uns</a>
+    </div>
+    <p class="note">✉️ <span data-de="Fragen, Wünsche oder große Bestellungen? Schreib uns an info@kolaymarkt.de — wir antworten persönlich." data-tr="Sorularınız, istekleriniz ya da toplu siparişiniz mi var? info@kolaymarkt.de adresine yazın — kişisel olarak yanıtlıyoruz." data-en="Questions, requests or bulk orders? Write to info@kolaymarkt.de — we answer personally.">Fragen, Wünsche oder große Bestellungen? Schreib uns an info@kolaymarkt.de — wir antworten persönlich.</span></p>
+
+    <div class="stats">
+      <div class="stat"><b data-de="100&nbsp;%" data-tr="%100" data-en="100%">100&nbsp;%</b><span data-de="Eigenes Lager &amp; Lieferung" data-tr="Kendi depo &amp; teslimat" data-en="Own warehouse &amp; delivery">Eigenes Lager &amp; Lieferung</span></div>
+      <div class="stat"><b>🧼</b><span data-de="Hygienisch verpackt" data-tr="Hijyenik paketleme" data-en="Hygienically packed">Hygienisch verpackt</span></div>
+      <div class="stat"><b>🧊</b><span data-de="Lückenlose Kühlkette" data-tr="Kesintisiz soğuk zincir" data-en="Unbroken cold chain">Lückenlose Kühlkette</span></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="block">
+    <p class="eyebrow" data-de="Warum Kolay" data-tr="Neden Kolay" data-en="Why Kolay">Warum Kolay</p>
+    <h2 class="h2" data-de="So einfach war Einkaufen noch nie" data-tr="Alışveriş hiç bu kadar kolay olmamıştı" data-en="Shopping has never been this easy">So einfach war Einkaufen noch nie</h2>
+    <p class="lead" data-de="Vom Lager bis vor deine Tür übernehmen wir jeden Schritt — damit du nur noch genießen musst." data-tr="Depodan kapınıza kadar her adımı biz hallederiz — size sadece keyfini çıkarmak kalır." data-en="From our warehouse to your door, we handle every step — so all that's left for you is to enjoy.">Vom Lager bis vor deine Tür übernehmen wir jeden Schritt — damit du nur noch genießen musst.</p>
+
+    <div class="features">
+
+      <div class="feat hero-feat">
+        <span class="tag" data-de="Alles in unserer Hand" data-tr="Her şey bizim elimizde" data-en="All in our own hands">Alles in unserer Hand</span>
+        <div class="ico">🚚</div>
+        <h3 data-de="Vom Lager bis an deine Tür — alles von uns" data-tr="Depodan kapınıza — her adım bizden" data-en="From our warehouse to your door — all by us">Vom Lager bis an deine Tür — alles von uns</h3>
+        <p data-de="Eigenes Lager, eigene Kühlung, eigene Fahrer. Wir übergeben deinen Einkauf an keinen fremden Lieferdienst — vom Regal über das Packen bis zur Übergabe an der Tür liegt jeder Schritt bei uns. Deshalb können wir dafür geradestehen, wie deine Ware behandelt wurde."
+           data-tr="Kendi depomuz, kendi soğutmamız, kendi sürücülerimiz. Siparişinizi yabancı bir kurye firmasına devretmiyoruz — raftan paketlemeye, kapınızdaki teslimata kadar her adım bizde. Bu yüzden ürününüze nasıl davranıldığının arkasında durabiliyoruz."
+           data-en="Our own warehouse, our own refrigeration, our own drivers. We never hand your order to an outside courier — from the shelf to the packing bench to your door, every step stays with us. That's why we can stand behind how your groceries were treated.">Eigenes Lager, eigene Kühlung, eigene Fahrer. Wir übergeben deinen Einkauf an keinen fremden Lieferdienst — vom Regal über das Packen bis zur Übergabe an der Tür liegt jeder Schritt bei uns. Deshalb können wir dafür geradestehen, wie deine Ware behandelt wurde.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico">🧼</div>
+        <h3 data-de="Hygiene an erster Stelle" data-tr="Önce hijyen" data-en="Hygiene first">Hygiene an erster Stelle</h3>
+        <p data-de="Eigenes Lager mit lückenloser Kühlkette, HACCP-Standards und sauber versiegelter Verpackung — vom Regal bis zu deiner Tür."
+           data-tr="Kesintisiz soğuk zincir, HACCP standartları ve özenle mühürlenmiş paketleme — raftan kapınıza kadar tertemiz."
+           data-en="Our own warehouse with an unbroken cold chain, HACCP standards and cleanly sealed packaging — from the shelf to your door.">Eigenes Lager mit lückenloser Kühlkette, HACCP-Standards und sauber versiegelter Verpackung — vom Regal bis zu deiner Tür.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico">🥩</div>
+        <h3 data-de="Frisch &amp; großzügig gewogen" data-tr="Taze &amp; bol gramaj" data-en="Fresh &amp; generously weighed">Frisch &amp; großzügig gewogen</h3>
+        <p data-de="Halal-Fleisch, frisch für dich geschnitten. Du bekommst nie weniger als bestellt — oft sogar etwas mehr, ohne Aufpreis."
+           data-tr="Helal et, size özel taze kesilir. Sipariş ettiğinizden az gelmez — çoğu zaman biraz daha fazlası, üstelik ek ücret yok."
+           data-en="Halal meat, freshly cut for you. Never less than you ordered — often a little more, at no extra cost.">Halal-Fleisch, frisch für dich geschnitten. Du bekommst nie weniger als bestellt — oft sogar etwas mehr, ohne Aufpreis.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico">🕒</div>
+        <h3 data-de="Lieferung zum Wunschzeitpunkt" data-tr="İstediğiniz saatte teslimat" data-en="Delivered when it suits you">Lieferung zum Wunschzeitpunkt</h3>
+        <p data-de="Du wählst das Zeitfenster, unsere eigenen Fahrer halten es ein — gekühlt bis zur Haustür, ohne Umweg über ein Paketzentrum."
+           data-tr="Zaman aralığını siz seçersiniz, kendi sürücülerimiz ona uyar — kapınıza kadar soğutmalı, kargo merkezlerinde beklemeden."
+           data-en="You pick the time slot and our own drivers keep it — chilled all the way to your door, with no detour through a parcel hub.">Du wählst das Zeitfenster, unsere eigenen Fahrer halten es ein — gekühlt bis zur Haustür, ohne Umweg über ein Paketzentrum.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico">🛒</div>
+        <h3 data-de="Vertraute Marken von Zuhause" data-tr="Memleketten tanıdık markalar" data-en="Familiar brands from home">Vertraute Marken von Zuhause</h3>
+        <p data-de="Von Çay über Sucuk bis zu den Marken, die du kennst und liebst — die Auswahl, die im Supermarkt um die Ecke fehlt."
+           data-tr="Çaydan sucuğa, sevdiğiniz ve bildiğiniz markalara kadar — köşedeki markette bulamadığınız zenginlik."
+           data-en="From Çay and Sucuk to the brands you know and love — the selection your corner shop is missing.">Von Çay über Sucuk bis zu den Marken, die du kennst und liebst — die Auswahl, die im Supermarkt um die Ecke fehlt.</p>
+      </div>
+
+      <div class="feat">
+        <div class="ico">💳</div>
+        <h3 data-de="Bezahlen wie du willst" data-tr="Dilediğiniz gibi ödeme" data-en="Pay how you like">Bezahlen wie du willst</h3>
+        <p data-de="PayPal, SEPA, Karte oder bequem an der Tür. Flexibel und sicher — ganz wie es dir passt."
+           data-tr="PayPal, SEPA, kart veya rahatça kapıda ödeme. Esnek ve güvenli — size nasıl uygunsa."
+           data-en="PayPal, SEPA, card or conveniently at the door. Flexible and secure — just the way it suits you.">PayPal, SEPA, Karte oder bequem an der Tür. Flexibel und sicher — ganz wie es dir passt.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="wrap block">
+    <p class="eyebrow" data-de="So einfach geht's" data-tr="Bu kadar kolay" data-en="How it works">So einfach geht's</p>
+    <h2 class="h2" data-de="In drei Schritten geliefert" data-tr="Üç adımda kapınızda" data-en="Delivered in three steps">In drei Schritten geliefert</h2>
+    <p class="lead" data-de="Kolay heißt „einfach“ — und genau so soll sich dein Einkauf anfühlen." data-tr="Kolay, „kolay“ demek — alışverişinizin tam da böyle hissettirmesini istiyoruz." data-en="Kolay means “easy” — and that's exactly how your shopping should feel.">Kolay heißt „einfach“ — und genau so soll sich dein Einkauf anfühlen.</p>
+
+    <div class="steps">
+      <div class="step">
+        <h3 data-de="Aussuchen" data-tr="Seçin" data-en="Pick what you need">Aussuchen</h3>
+        <p data-de="Stöbere durch vertraute Marken und leg alles in den Korb — Lebensmittel und Fleisch in einer Bestellung." data-tr="Tanıdık markalara göz atın, hepsini sepete ekleyin — market ve et tek siparişte." data-en="Browse familiar brands and fill your basket — groceries and meat in one order.">Stöbere durch vertraute Marken und leg alles in den Korb — Lebensmittel und Fleisch in einer Bestellung.</p>
+      </div>
+      <div class="step">
+        <h3 data-de="Wir packen frisch" data-tr="Taze hazırlarız" data-en="We pack it fresh">Wir packen frisch</h3>
+        <p data-de="Fleisch wird frisch geschnitten, alles hygienisch verpackt und gekühlt — direkt aus unserem Lager." data-tr="Et taze kesilir, her şey hijyenik paketlenir ve soğutulur — doğrudan kendi depomuzdan." data-en="Meat is freshly cut, everything hygienically packed and chilled — straight from our warehouse.">Fleisch wird frisch geschnitten, alles hygienisch verpackt und gekühlt — direkt aus unserem Lager.</p>
+      </div>
+      <div class="step">
+        <h3 data-de="Pünktlich an der Tür" data-tr="Zamanında kapınızda" data-en="On time at your door">Pünktlich an der Tür</h3>
+        <p data-de="Unsere eigenen Fahrer bringen deinen Einkauf zum Wunschzeitpunkt — frisch und zuverlässig." data-tr="Kendi sürücülerimiz alışverişinizi istediğiniz saatte getirir — taze ve güvenilir." data-en="Our own drivers bring your order at your chosen time — fresh and reliable.">Unsere eigenen Fahrer bringen deinen Einkauf zum Wunschzeitpunkt — frisch und zuverlässig.</p>
+      </div>
+    </div>
+
+    <div class="trust">
+      <span class="chip"><span class="ci">✓</span> <span data-de="Halal-zertifiziert" data-tr="Helal sertifikalı" data-en="Halal-certified">Halal-zertifiziert</span></span>
+      <span class="chip"><span class="ci">✓</span> <span data-de="Lückenlose Kühlkette" data-tr="Kesintisiz soğuk zincir" data-en="Unbroken cold chain">Lückenlose Kühlkette</span></span>
+      <span class="chip"><span class="ci">✓</span> <span data-de="Auf Deutsch, Türkisch &amp; Englisch" data-tr="Almanca, Türkçe &amp; İngilizce" data-en="In German, Turkish &amp; English">Auf Deutsch, Türkisch &amp; Englisch</span></span>
+      <span class="chip"><span class="ci">✓</span> <span data-de="Von der Community, für die Community" data-tr="Bizden bize, gönülden" data-en="By the community, for the community">Von der Community, für die Community</span></span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- CTA -->
+  <section class="block">
+    <div class="cta">
+      <h2 data-de="Sei von Anfang an dabei" data-tr="İlk günden bizimle olun" data-en="Be there from day one">Sei von Anfang an dabei</h2>
+      <p data-de="Wir eröffnen bald. Schreib uns — wir sagen dir, sobald wir starten, und beantworten jede Frage persönlich." data-tr="Çok yakında açılıyoruz. Bize yazın — açılışı size haber verelim, her sorunuzu kişisel olarak yanıtlayalım." data-en="We open soon. Write to us — we'll tell you when we launch and answer any question personally.">Wir eröffnen bald. Schreib uns — wir sagen dir, sobald wir starten, und beantworten jede Frage persönlich.</p>
+      <div class="signup">
+        <a class="btn" href="mailto:info@kolaymarkt.de" data-de="Schreib uns" data-tr="Bize yazın" data-en="Write to us">Schreib uns</a>
+      </div>
+      <p class="note">✉️ <span data-de="info@kolaymarkt.de" data-tr="info@kolaymarkt.de" data-en="info@kolaymarkt.de">info@kolaymarkt.de</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand"><img src="logo.svg" alt="Kolay" style="height:52px"></div>
+      <p>
+        <span data-de="Fragen? Schreib uns:" data-tr="Sorularınız mı var? Bize yazın:" data-en="Questions? Write to us:">Fragen? Schreib uns:</span>
+        <a href="mailto:info@kolaymarkt.de">info@kolaymarkt.de</a>
+      </p>
+    </div>
+    <div class="foot-legal">
+      <p>Kolay Markt GmbH · Richard-Löchel-Straße 7, 47441 Moers · Amtsgericht Kleve HRB 21599</p>
+      <p class="foot-nav">
+        <a href="impressum.html" data-de="Impressum" data-tr="Künye" data-en="Legal notice">Impressum</a> ·
+        <a href="datenschutz.html" data-de="Datenschutzerklärung" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Datenschutzerklärung</a>
+      </p>
+    </div>
+    <p class="foot-mini">© 2026 Kolay Markt GmbH</p>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  ['de','tr','en'].forEach(function(x){
+    var b=document.getElementById('b-'+x);
+    if(b){b.classList.toggle('active',x===l);}
+  });
+  document.querySelectorAll('[data-de]').forEach(function(el){
+    el.innerHTML=el.getAttribute('data-'+l);
+  });
+  try{localStorage.setItem('kolay_lang',l);}catch(e){}
+}
+(function(){
+  var saved;try{saved=localStorage.getItem('kolay_lang');}catch(e){}
+  if(saved==='tr'||saved==='en'){setLang(saved);}
+})();
+</script>
+</body>
+</html>

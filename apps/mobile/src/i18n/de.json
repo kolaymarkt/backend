@@ -1,0 +1,40 @@
+{
+  "common": {
+    "appName": "Kolay Market",
+    "add": "Hinzufügen",
+    "remove": "Entfernen",
+    "checkout": "Zur Kasse"
+  },
+  "nav": {
+    "shop": "Shop",
+    "cart": "Warenkorb",
+    "account": "Konto"
+  },
+  "shop": {
+    "title": "Shop",
+    "count_one": "{{count}} Produkt",
+    "count_other": "{{count}} Produkte",
+    "loading": "Produkte werden geladen…",
+    "error": "Produkte konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "empty": "Noch keine Produkte."
+  },
+  "product": {
+    "title": "Produkt",
+    "loading": "Produkt wird geladen…",
+    "error": "Produkt konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "size": "Größe",
+    "addToCart": "In den Warenkorb",
+    "comingSoon": "Warenkorb folgt"
+  },
+  "cart": {
+    "empty": "Ihr Warenkorb ist leer",
+    "total": "Gesamt"
+  },
+  "account": {
+    "title": "Konto",
+    "placeholder": "Anmeldung und Bestellungen folgen später.",
+    "language": "Sprache wechseln"
+  }
+}

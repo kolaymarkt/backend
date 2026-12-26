@@ -1,0 +1,39 @@
+{
+  "common": {
+    "appName": "Kolay Market",
+    "add": "Ekle",
+    "remove": "Kaldır",
+    "checkout": "Ödeme"
+  },
+  "nav": {
+    "shop": "Mağaza",
+    "cart": "Sepet",
+    "account": "Hesap"
+  },
+  "shop": {
+    "title": "Mağaza",
+    "count": "{{count}} ürün",
+    "loading": "Ürünler yükleniyor…",
+    "error": "Ürünler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": "Henüz ürün yok."
+  },
+  "product": {
+    "title": "Ürün",
+    "loading": "Ürün yükleniyor…",
+    "error": "Ürün yüklenemedi.",
+    "retry": "Tekrar dene",
+    "size": "Boyut",
+    "addToCart": "Sepete ekle",
+    "comingSoon": "Sepet yakında"
+  },
+  "cart": {
+    "empty": "Sepetiniz boş",
+    "total": "Toplam"
+  },
+  "account": {
+    "title": "Hesap",
+    "placeholder": "Giriş ve siparişler daha sonra eklenecek.",
+    "language": "Dili değiştir"
+  }
+}

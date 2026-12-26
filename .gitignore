@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+!.env.example
+
+# local-only dev docs & tools — never deployed, kept out of git by choice
+docs/
+api-collection/
+
+# turbo
+.turbo/
+
+# build output
+dist/
+build/
+
+# next.js (dispatch)
+.next/
+
+# medusa (backend)
+.medusa/
+
+# expo (mobile)
+.expo/
+*.orig.*
+web-build/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# os / editor
+.DS_Store
+.vscode/
+!.env.production.template
