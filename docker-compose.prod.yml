@@ -1,6 +1,7 @@
 # docker-compose.prod.yml — everything that runs on the server.
 #
-# Only Caddy is exposed to the internet (80/443). Postgres, Redis and the
+# Only Caddy can be reached from the internet, and the AWS firewall lets only port 443 (HTTPS)
+# through. Postgres, Redis and the
 # Medusa backend talk to each other on the internal Docker network only.
 #
 # The secrets are NOT in this file. They come from `.env` next to it, which exists only on the
@@ -71,7 +72,7 @@ services:
       # here: the connection never leaves this server. Remove it if the database moves to AWS RDS.
       DATABASE_URL: postgresql://kolay-backend:${BACKEND_DB_PASSWORD:?}@postgres:5432/medusa?sslmode=disable
       REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
-      USE_REDIS_MODULES: "false" # with "true", the migration hangs (WARNINGS #2, #5)
+      USE_REDIS_MODULES: "false" # with "true", Medusa didn't start on the first server (WARNINGS #2)
       MEDUSA_WORKER_MODE: shared
       # Medusa signs the logins with these two.
       JWT_SECRET: ${JWT_SECRET:?}

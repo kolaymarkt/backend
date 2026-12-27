@@ -16,7 +16,7 @@ RUN pnpm install --frozen-lockfile
 
 # The admin dashboard (Vite) build exceeds V8's default heap cap on a 2 GB box —
 # Node self-limits to ~940 MB and aborts with exit 134 regardless of free RAM or
-# swap. Raise the cap; the 4 GB swapfile from Step 4a backs it.
+# swap. Raise the cap; the 4 GB swap file of the server backs it.
 RUN NODE_OPTIONS=--max-old-space-size=3072 pnpm --filter @grocery/backend build
 
 # `medusa build` emits a self-contained server here. Install ITS production deps
@@ -40,15 +40,8 @@ COPY --from=build --chown=node:node /repo/apps/backend/.medusa/server ./
 USER node
 
 EXPOSE 9000
-# Boot server+worker together (shared mode).
-#
-# Migrations are deliberately NOT run here. Two reasons:
-#  1. `medusa db:migrate` hangs forever inside this image — it reaches
-#     runModulesMigrations() and never resolves, even with zero pending
-#     migrations. Cause: USE_REDIS_MODULES=true (WARNINGS #2, #5) — not ARM,
-#     not peer deps.
-#     Workaround: run migrations from a dev machine against this database
-#     (SSM port-forward to Postgres), documented in Aws-backend-deployment-walkthrough.html.
-#  2. Migrating on app start is wrong at scale anyway — multiple tasks would
-#     race the same database. A separate migration step is the correct pattern.
+# Starts only Medusa, not the migration. Two containers must never migrate the same database at the
+# same time, so the migration is a separate step, run by hand on the server:
+#   docker compose run --rm backend npx medusa db:migrate
+# The whole guide: docs/handbook/reference/infra/Aws-backend-deployment.md
 CMD ["npm", "run", "start"]

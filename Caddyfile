@@ -1,7 +1,7 @@
 # Caddy auto-provisions and renews a Let's Encrypt TLS cert for $DOMAIN,
 # then reverse-proxies HTTPS traffic to the Medusa backend container.
-# Requires: $DOMAIN's DNS A record already points at this box, and ports
-# 80 + 443 are open to the internet (Let's Encrypt validates over :80).
+# Requires: $DOMAIN's DNS A record already points at this server, and port 443
+# is open to the internet. Port 80 stays closed: Let's Encrypt checks over 443.
 {$DOMAIN} {
 	header {
 		# Browsers must always use HTTPS here, for two years.
