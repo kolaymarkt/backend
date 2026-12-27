@@ -23,8 +23,8 @@ RUN NODE_OPTIONS=--max-old-space-size=3072 pnpm --filter @grocery/backend build
 # with npm — npm ignores the pnpm-workspace.yaml above it, so there's no
 # resolution conflict with the monorepo root.
 #
-# Peer versions are pinned to exactly what @medusajs/dashboard@2.22.7 requires
-# (@medusajs/ui 4.2.14, react-router-dom 7.18.2), so this resolves cleanly.
+# apps/backend/package.json pins the peer versions (@medusajs/ui, react-router-dom) to
+# exactly what @medusajs/dashboard requires, so this resolves cleanly.
 # Do NOT add --legacy-peer-deps here: it silences ERESOLVE by installing a tree
 # npm knows is inconsistent, which produced a runtime that hung during migrations.
 WORKDIR /repo/apps/backend/.medusa/server
@@ -34,7 +34,10 @@ RUN npm install --omit=dev
 FROM node:26-trixie-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
-COPY --from=build /repo/apps/backend/.medusa/server ./
+COPY --from=build --chown=node:node /repo/apps/backend/.medusa/server ./
+
+# Run as the normal user "node", not as root. If someone breaks into Medusa, they get few rights.
+USER node
 
 EXPOSE 9000
 # Boot server+worker together (shared mode).

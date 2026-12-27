@@ -3,5 +3,17 @@
 # Requires: $DOMAIN's DNS A record already points at this box, and ports
 # 80 + 443 are open to the internet (Let's Encrypt validates over :80).
 {$DOMAIN} {
+	header {
+		# Browsers must always use HTTPS here, for two years.
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		# No other website may show our admin dashboard inside its own page.
+		X-Frame-Options "DENY"
+		# Browsers must not guess the type of a file.
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Don't tell everybody which software we run.
+		-Server
+		-X-Powered-By
+	}
 	reverse_proxy backend:9000
 }

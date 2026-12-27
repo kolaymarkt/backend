@@ -1,21 +1,46 @@
-# docker-compose.prod.yml — single-box production/testing stack.
-# Bring up with:
-#   docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+# docker-compose.prod.yml — everything that runs on the server.
 #
 # Only Caddy is exposed to the internet (80/443). Postgres, Redis and the
 # Medusa backend talk to each other on the internal Docker network only.
+#
+# The secrets are NOT in this file. They come from `.env` next to it, which exists only on the
+# server. `${NAME:?}` means: if NAME is missing or empty, Docker stops with an error. So nothing
+# can start with an empty or a default password.
+#
+# Create `.env` once per server:
+#
+#   cat > .env <<END
+#   COMPOSE_FILE=docker-compose.prod.yml
+#   DOMAIN=api.kolaymarkt.de
+#   POSTGRES_PASSWORD=$(openssl rand -hex 24)
+#   BACKEND_DB_PASSWORD=$(openssl rand -hex 24)
+#   REDIS_PASSWORD=$(openssl rand -hex 24)
+#   JWT_SECRET=$(openssl rand -hex 32)
+#   COOKIE_SECRET=$(openssl rand -hex 32)
+#   AUTH_MFA_ENCRYPTION_KEY=$(openssl rand -hex 32)
+#   END
+#   chmod 600 .env
+#
+# ⚠️ Postgres takes its two passwords only at its very first start. Changing them in `.env` later
+# doesn't change them in the database.
+#
+# Then start everything:  docker compose up -d --build
 services:
   postgres:
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: medusa
+      BACKEND_DB_PASSWORD: ${BACKEND_DB_PASSWORD:?}
     volumes:
       - pgdata:/var/lib/postgresql # PG 18+: mount the parent, not .../data
+      - ./create-database-user.sh:/docker-entrypoint-initdb.d/create-database-user.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      # Over TCP (-h): during its first start Postgres is not reachable this way yet, so the
+      # backend waits until the database user exists.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d medusa"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -23,10 +48,13 @@ services:
   redis:
     image: redis:8-alpine
     restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?} # the password for redis-cli in the healthcheck
     volumes:
       - redisdata:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -36,7 +64,22 @@ services:
       context: .
       dockerfile: apps/backend/Dockerfile
     restart: unless-stopped
-    env_file: .env.production
+    security_opt: ["no-new-privileges:true"] # no program inside can become root
+    environment:
+      DATABASE_URL: postgresql://kolay-backend:${BACKEND_DB_PASSWORD:?}@postgres:5432/medusa
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      USE_REDIS_MODULES: "false" # with "true", the migration hangs (WARNINGS #2, #5)
+      MEDUSA_WORKER_MODE: shared
+      # Medusa signs the logins with these two.
+      JWT_SECRET: ${JWT_SECRET:?}
+      COOKIE_SECRET: ${COOKIE_SECRET:?}
+      # Encrypts the two-factor logins of the admins. Never change it: they would be locked out.
+      AUTH_MFA_ENCRYPTION_KEY: ${AUTH_MFA_ENCRYPTION_KEY:?}
+      # Which websites may use the API from a browser. Only the admin dashboard needs it, the
+      # mobile app isn't a website.
+      STORE_CORS: https://${DOMAIN:?}
+      ADMIN_CORS: https://${DOMAIN:?}
+      AUTH_CORS: https://${DOMAIN:?}
     depends_on:
       postgres:
         condition: service_healthy
@@ -52,7 +95,7 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      DOMAIN: ${DOMAIN}
+      DOMAIN: ${DOMAIN:?}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data # persists the Let's Encrypt certificate

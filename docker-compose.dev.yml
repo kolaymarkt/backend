@@ -1,4 +1,7 @@
 # docker-compose.dev.yml  (repo root)
+#
+# Only for local development. The password is simple on purpose, so the ports are open for
+# this computer only (127.0.0.1), not for the whole network.
 services:
   postgres:
     image: postgres:18-alpine
@@ -9,7 +12,7 @@ services:
       POSTGRES_PASSWORD: medusa
       POSTGRES_DB: medusa
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - grocery_pgdata:/var/lib/postgresql # PG 18+: mount the parent, not .../data
     healthcheck:
@@ -23,7 +26,7 @@ services:
     container_name: grocery-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - grocery_redisdata:/data
     healthcheck:

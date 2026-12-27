@@ -6,7 +6,7 @@ loadEnv(process.env.NODE_ENV || "development", process.cwd())
 // Opt-in to Redis-backed infra modules locally. When false, Medusa uses its
 // in-memory defaults for the event bus, cache, and workflow engine.
 const useRedisModules = process.env.USE_REDIS_MODULES === "true"
-const REDIS_URL = process.env.REDIS_URL || "redis://localhost:6379"
+const REDIS_URL = process.env.REDIS_URL
 
 const redisModules = useRedisModules
   ? [
@@ -40,7 +40,7 @@ module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
 
-    // Optional: back HTTP sessions with Redis. Falls back to in-memory when unset.
+    // Keeps the logins of the admin dashboard. Without an address Medusa only keeps them in memory.
     redisUrl: REDIS_URL,
 
     // shared (default) = server + worker in one process — ideal for local dev.
@@ -52,8 +52,9 @@ module.exports = defineConfig({
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
       authCors: process.env.AUTH_CORS!,
-      jwtSecret: process.env.JWT_SECRET || "supersecret",
-      cookieSecret: process.env.COOKIE_SECRET || "supersecret",
+      // No default values here: without a secret, Medusa must refuse to start in production.
+      jwtSecret: process.env.JWT_SECRET,
+      cookieSecret: process.env.COOKIE_SECRET,
     },
   },
 

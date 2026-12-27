@@ -36,4 +36,3 @@ pnpm-debug.log*
 # os / editor
 .DS_Store
 .vscode/
-!.env.production.template
