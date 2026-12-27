@@ -66,7 +66,10 @@ services:
     restart: unless-stopped
     security_opt: ["no-new-privileges:true"] # no program inside can become root
     environment:
-      DATABASE_URL: postgresql://kolay-backend:${BACKEND_DB_PASSWORD:?}@postgres:5432/medusa
+      # sslmode=disable: Medusa asks for SSL whenever the server isn't called "localhost". Our Postgres
+      # container has no SSL, so the migration would hang without a clear error. It isn't needed
+      # here: the connection never leaves this server. Remove it if the database moves to AWS RDS.
+      DATABASE_URL: postgresql://kolay-backend:${BACKEND_DB_PASSWORD:?}@postgres:5432/medusa?sslmode=disable
       REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
       USE_REDIS_MODULES: "false" # with "true", the migration hangs (WARNINGS #2, #5)
       MEDUSA_WORKER_MODE: shared
