@@ -7,18 +7,22 @@
  *   pnpm send-products-medusa --all                        everything
  *
  * The last two read the whole catalogue first, which takes about 40 seconds.
- * Medusa has to run on this Mac.
+ *
+ * The products go to Medusa on this Mac, which has to run. Add --server to send them to the real shop:
+ *
+ *   pnpm send-products-medusa --all --server
  */
 import { parseArgs } from 'node:util';
 import { connectMedusa } from '../connections/medusa-client.ts';
 import { connectErp } from '../connections/erp/erp-client.ts';
 import { syncProductsMedusa } from '../services/products/sync-products-medusa.ts';
 
-const { values: options } = parseArgs({
+const { values: { server, ...options } } = parseArgs({
   options: {
     sku: { type: 'string', multiple: true },
     'one-per-category': { type: 'boolean' },
     all: { type: 'boolean' },
+    server: { type: 'boolean' },
   },
 });
 if (Object.keys(options).length !== 1) {
@@ -26,7 +30,9 @@ if (Object.keys(options).length !== 1) {
 }
 if (!options.sku) console.log('reading all articles from Reybex, about 40 s ...');
 
-const summary = await syncProductsMedusa(connectErp({ canWrite: false }), connectMedusa(), {
+const erp = connectErp({ canWrite: false });
+const medusa = connectMedusa(server ? 'server' : 'local');
+const summary = await syncProductsMedusa(erp, medusa, {
   skus: options.sku,
   onePerCategory: options['one-per-category'],
 });

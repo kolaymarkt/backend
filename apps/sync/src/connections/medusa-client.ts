@@ -3,15 +3,23 @@ import type { CatalogRecord } from '../types/catalog-record.ts';
 import { readPassword } from './keychain.ts';
 import { sendRequest } from './send-request.ts';
 
-/** Where Medusa runs. Today only on this Mac, later this becomes a setting. */
-const ADDRESS = 'http://localhost:9000';
+/**
+ * The two places where Medusa runs: on this Mac for tests, and on the server for the real shop.
+ * Each has its own secret key, `keyName` is its name in the Keychain. Address and key stand
+ * together here, so a key can never go to the wrong Medusa.
+ */
+const MEDUSA = {
+  local: { address: 'http://localhost:9000', keyName: 'kolay-medusa-local' },
+  server: { address: 'https://api.kolaymarkt.de', keyName: 'kolay-medusa-server' },
+};
 
 /**
  * Prepares the connection to Medusa: reads the secret key and creates the client.
  * Nothing is sent yet. The first request is the first call of a method below.
  */
-export function connectMedusa(): MedusaClient {
-  return new MedusaClient(readPassword('kolay-medusa-local'));
+export function connectMedusa(place: 'local' | 'server'): MedusaClient {
+  const { address, keyName } = MEDUSA[place];
+  return new MedusaClient(address, readPassword(keyName));
 }
 
 /**
@@ -19,10 +27,12 @@ export function connectMedusa(): MedusaClient {
  * through this class. Today it can do one thing: save products.
  */
 export class MedusaClient {
+  readonly #address: string;
   /** The admin key (sk_…). The # makes it private: code outside this class can't read it. */
   readonly #secretKey: string;
 
-  constructor(secretKey: string) {
+  constructor(address: string, secretKey: string) {
+    this.#address = address;
     this.#secretKey = secretKey;
   }
 
@@ -36,7 +46,7 @@ export class MedusaClient {
   async upsertProducts(records: CatalogRecord[]): Promise<UpsertAnswer> {
     const answer = await sendRequest({
       method: 'POST',
-      url: `${ADDRESS}/admin/catalog/upsert`,
+      url: `${this.#address}/admin/catalog/upsert`,
       user: this.#secretKey,
       body: { records },
     });
