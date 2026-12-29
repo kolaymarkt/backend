@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#013E2F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- chicken leg -->
+  <path fill="#FFFFFF" d="M24 36 14 46c-3-2-7 0-7 4 0 3 2 4 4 4 0 2 1 4 4 4 4 0 6-4 4-7l10-10z"/>
+  <path fill="#FDDE09" d="M23 41c-5-6-3-17 5-25 8-8 20-10 26-4s4 18-4 26c-8 8-19 10-25 5z"/>
+  <path d="M34 20c3-3 7-5 11-4"/>
+</svg>

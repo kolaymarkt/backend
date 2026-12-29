@@ -1,9 +1,7 @@
 {
   "common": {
-    "appName": "Kolay Market",
-    "add": "Hinzufügen",
-    "remove": "Entfernen",
-    "checkout": "Zur Kasse"
+    "retry": "Erneut versuchen",
+    "vat": "inkl. MwSt., Lieferung kostenlos"
   },
   "nav": {
     "shop": "Shop",
@@ -11,30 +9,75 @@
     "account": "Konto"
   },
   "shop": {
-    "title": "Shop",
-    "count_one": "{{count}} Produkt",
-    "count_other": "{{count}} Produkte",
+    "departments": "Abteilungen",
+    "all": "Alle",
     "loading": "Produkte werden geladen…",
     "error": "Produkte konnten nicht geladen werden.",
-    "retry": "Erneut versuchen",
     "empty": "Noch keine Produkte."
   },
-  "product": {
-    "title": "Produkt",
+  "productPage": {
     "loading": "Produkt wird geladen…",
     "error": "Produkt konnte nicht geladen werden.",
-    "retry": "Erneut versuchen",
     "size": "Größe",
-    "addToCart": "In den Warenkorb",
-    "comingSoon": "Warenkorb folgt"
+    "allergens": "Allergene",
+    "allergensUnknown": "Keine Angabe. Bitte Packung prüfen.",
+    "ingredients": "Zutaten",
+    "contents": "Inhaltsstoffe",
+    "storage": "Aufbewahrung",
+    "notes": "Hinweise",
+    "details": "Produktdetails",
+    "brand": "Marke",
+    "origin": "Herkunft",
+    "manufacturer": "Hersteller",
+    "barcode": "Barcode (EAN)",
+    "addToCart": "In den Warenkorb"
+  },
+  "nutrition": {
+    "title_100g": "Nährwerte je 100 g",
+    "title_100ml": "Nährwerte je 100 ml",
+    "energy": "Energie",
+    "fat": "Fett",
+    "saturatedFat": "davon gesättigte Fettsäuren",
+    "carbs": "Kohlenhydrate",
+    "sugars": "davon Zucker",
+    "protein": "Eiweiß",
+    "salt": "Salz"
+  },
+  "unit": {
+    "piece_one": "{{count}} Stück",
+    "piece_other": "{{count}} Stück",
+    "onePiece": "Stück"
+  },
+  "country": {
+    "at": "Österreich",
+    "au": "Australien",
+    "de": "Deutschland",
+    "es": "Spanien",
+    "fi": "Finnland",
+    "fr": "Frankreich",
+    "gb": "Vereinigtes Königreich",
+    "gr": "Griechenland",
+    "in": "Indien",
+    "it": "Italien",
+    "lk": "Sri Lanka",
+    "mx": "Mexiko",
+    "nl": "Niederlande",
+    "si": "Slowenien",
+    "th": "Thailand",
+    "tr": "Türkei"
   },
   "cart": {
-    "empty": "Ihr Warenkorb ist leer",
-    "total": "Gesamt"
+    "empty": "Der Warenkorb ist leer.",
+    "loading": "Warenkorb wird geladen…",
+    "error": "Der Warenkorb konnte nicht geladen werden.",
+    "changeError": "Der Warenkorb konnte nicht geändert werden.",
+    "total": "Summe",
+    "more": "Eins mehr",
+    "less": "Eins weniger",
+    "missing": "Noch {{missing}} bis zum Mindestbestellwert von {{minimum}}",
+    "freeDelivery": "Kostenlose Lieferung"
   },
   "account": {
-    "title": "Konto",
-    "placeholder": "Anmeldung und Bestellungen folgen später.",
-    "language": "Sprache wechseln"
+    "placeholder": "Anmeldung und Bestellungen folgen später."
   }
 }

@@ -1,0 +1,83 @@
+{
+  "common": {
+    "retry": "Try again",
+    "vat": "incl. VAT, free delivery"
+  },
+  "nav": {
+    "shop": "Shop",
+    "cart": "Cart",
+    "account": "Account"
+  },
+  "shop": {
+    "departments": "Departments",
+    "all": "All",
+    "loading": "Loading products…",
+    "error": "Products could not be loaded.",
+    "empty": "No products yet."
+  },
+  "productPage": {
+    "loading": "Loading product…",
+    "error": "Product could not be loaded.",
+    "size": "Size",
+    "allergens": "Allergens",
+    "allergensUnknown": "No information. Please check the pack.",
+    "ingredients": "Ingredients",
+    "contents": "Contents",
+    "storage": "Storage",
+    "notes": "Notes",
+    "details": "Product details",
+    "brand": "Brand",
+    "origin": "Origin",
+    "manufacturer": "Manufacturer",
+    "barcode": "Barcode (EAN)",
+    "addToCart": "Add to cart"
+  },
+  "nutrition": {
+    "title_100g": "Nutrition per 100 g",
+    "title_100ml": "Nutrition per 100 ml",
+    "energy": "Energy",
+    "fat": "Fat",
+    "saturatedFat": "of which saturates",
+    "carbs": "Carbohydrate",
+    "sugars": "of which sugars",
+    "protein": "Protein",
+    "salt": "Salt"
+  },
+  "unit": {
+    "piece_one": "{{count}} piece",
+    "piece_other": "{{count}} pieces",
+    "onePiece": "piece"
+  },
+  "country": {
+    "at": "Austria",
+    "au": "Australia",
+    "de": "Germany",
+    "es": "Spain",
+    "fi": "Finland",
+    "fr": "France",
+    "gb": "United Kingdom",
+    "gr": "Greece",
+    "in": "India",
+    "it": "Italy",
+    "lk": "Sri Lanka",
+    "mx": "Mexico",
+    "nl": "Netherlands",
+    "si": "Slovenia",
+    "th": "Thailand",
+    "tr": "Türkiye"
+  },
+  "cart": {
+    "empty": "The cart is empty.",
+    "loading": "Loading cart…",
+    "error": "The cart could not be loaded.",
+    "changeError": "The cart could not be changed.",
+    "total": "Total",
+    "more": "One more",
+    "less": "One less",
+    "missing": "{{missing}} more to reach the minimum order of {{minimum}}",
+    "freeDelivery": "Free delivery"
+  },
+  "account": {
+    "placeholder": "Sign-in and orders will follow later."
+  }
+}

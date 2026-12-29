@@ -25,7 +25,6 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-localization",
       "expo-router",
       "expo-image",
       [
@@ -37,7 +36,8 @@
           "resizeMode": "contain"
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-sqlite"
     ]
   }
 }

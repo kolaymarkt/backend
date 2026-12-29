@@ -1,83 +1,77 @@
-// apps/mobile/src/theme.ts
-//
-// Design tokens — the single source for colour, spacing and type.
-//
-// Why this file exists: React Native has no CSS, so no variables, no cascade and
-// no stylesheet to inherit from. Every component styles itself in isolation.
-// Without a shared token file that means "#666" gets retyped in twelve screens
-// and drifts; changing the brand colour becomes a find-and-replace.
-//
-// Rule: screens and components import from here. A raw hex or a magic number in
-// a StyleSheet is a bug — if a value is missing, add it here first.
+// The basic values: all colours, distances and text sizes. Change one here, and it changes in the whole app.
 
 /**
- * Placeholder palette. Kolay Markt has no brand guide yet, so these are sane
- * grocery defaults (fresh green + neutral greys), NOT approved brand colours.
- * When branding lands, this object changes and nothing else does.
+ * Our brand colours, the same as on kolaymarkt.de. sharedStyles.ts builds the design of the app from them.
+ * Need a new one? Add it here, not directly in a style.
  */
 export const colors = {
-  /** Screen background. */
   background: '#FFFFFF',
-  /** Cards and rows that sit on the background. */
-  surface: '#FFFFFF',
 
-  /** Primary body text. */
-  text: '#111827',
-  /** Secondary text: units, captions, subtitles. */
-  textMuted: '#6B7280',
-  /** Disabled or placeholder text. */
-  textSubtle: '#9CA3AF',
+  text: '#10201A',
+  textMuted: '#5B6B62',
 
-  /** Hairlines and dividers. */
-  border: '#E5E7EB',
-  /** Filled neutral surfaces: chips, skeletons, secondary buttons. */
-  fill: '#F3F4F6',
+  /** Thin lines between things. We use them instead of shadows. */
+  border: '#DDE6E0',
+  /** Light green areas: department tiles, the current subcategory, and the space behind a photo. */
+  fill: '#E7F1EC',
 
-  /** Brand — primary actions, active tab, price emphasis. */
-  primary: '#15803D',
-  /** Text/icons placed ON primary. */
+  /** The dark green of the header. */
+  brand: '#013E2F',
+  onBrand: '#FFFFFF',
+  /** For things you can tap: buttons and links. */
+  primary: '#0A6A4E',
   onPrimary: '#FFFFFF',
+  /** Our yellow. We use it rarely, so it stands out: for the chosen language and free delivery. */
+  accent: '#FDDE09',
+  onAccent: '#013E2F',
 
-  /** Errors and destructive actions. */
   danger: '#B91C1C',
 } as const;
 
-/**
- * Spacing scale, in points (RN's density-independent unit — not pixels).
- *
- * A scale rather than free numbers: picking from six values keeps rhythm
- * consistent across screens built weeks apart. `md` is the default gap.
- */
+/** Distances in points. We only use these, so all screens feel the same. */
 export const spacing = {
   xs: 4,
   sm: 8,
   md: 12,
   lg: 16,
   xl: 24,
-  xxl: 32,
 } as const;
 
-/** Corner radii. `pill` is deliberately huge — RN clamps it to a half-height. */
+/** How round the corners are. */
 export const radius = {
   sm: 6,
-  md: 10,
-  lg: 16,
+  /** For larger areas, like the department tiles. */
+  md: 12,
+  /** Fully round ends, like on the subcategory buttons. */
   pill: 999,
 } as const;
 
-/**
- * Type scale. Sizes are unitless numbers in RN, never strings with "px".
- *
- * Font weights are STRINGS ('600'), not numbers — a numeric weight is a runtime
- * error on Android. That footgun is the main reason weights live here.
- */
-export const type = {
-  title: { fontSize: 24, fontWeight: '700' },
-  heading: { fontSize: 18, fontWeight: '600' },
-  body: { fontSize: 16, fontWeight: '400' },
-  bodyStrong: { fontSize: 16, fontWeight: '500' },
-  price: { fontSize: 16, fontWeight: '600' },
-  caption: { fontSize: 13, fontWeight: '400' },
+/** All text styles. Write `fontWeight` in quotes: a plain number causes an error on Android. */
+export const textStyles = {
+  title: { fontSize: 22, fontWeight: '700', lineHeight: 28 },
+  heading: { fontSize: 17, fontWeight: '700', lineHeight: 22 },
+  body: { fontSize: 15, fontWeight: '400', lineHeight: 22 },
+  bodyStrong: { fontSize: 15, fontWeight: '600', lineHeight: 20 },
+  caption: { fontSize: 13, fontWeight: '400', lineHeight: 18 },
+
+  /** The price like on a supermarket shelf: big euros, small cents. */
+  price: { fontSize: 22, fontWeight: '800', lineHeight: 26 },
+  priceCents: { fontSize: 13, fontWeight: '800', lineHeight: 18 },
+  /** The same price on the product page, where there's more room. */
+  largePrice: { fontSize: 34, fontWeight: '800', lineHeight: 40 },
+  largePriceCents: { fontSize: 18, fontWeight: '800', lineHeight: 26 },
+
+  /** The signs − and + for changing how many. */
+  plusMinus: { fontSize: 24, fontWeight: '600', lineHeight: 28 },
 } as const;
 
-export const theme = { colors, spacing, radius, type } as const;
+/** The dark green header with a back button, for the product page and the departments. */
+export const headerOptions = {
+  headerStyle: { backgroundColor: colors.brand },
+  headerTintColor: colors.onBrand,
+  headerBackButtonDisplayMode: 'minimal',
+  // On iPhones, the back button is like glass and changes with what's behind it. This keeps it white on dark.
+  headerUserInterfaceStyle: 'dark',
+  // White clock and battery. It has to be here, because <StatusBar> has no effect on these headers.
+  statusBarStyle: 'light',
+} as const;

@@ -1,9 +1,9 @@
 // packages/shared/src/index.ts
 
-/** Supported locales for the bilingual TR/DE app. */
-export type Locale = "tr" | "de";
+/** The languages of the app. */
+export type Locale = "tr" | "de" | "en";
 
-export const LOCALES: readonly Locale[] = ["tr", "de"] as const;
+export const LOCALES: readonly Locale[] = ["de", "tr", "en"] as const;
 
 export const DEFAULT_LOCALE: Locale = "de";
 
@@ -38,51 +38,3 @@ export interface Money {
 
 /** Localized string: one value per supported locale. */
 export type Localized<T = string> = Record<Locale, T>;
-
-/**
- * i18n key stubs — placeholders so apps and packages share one source of
- * truth for translation keys. No translation values live here.
- */
-export const I18N_KEYS = {
-  common: {
-    appName: "common.appName",
-    add: "common.add",
-    remove: "common.remove",
-    checkout: "common.checkout",
-  },
-  nav: {
-    shop: "nav.shop",
-    cart: "nav.cart",
-    account: "nav.account",
-  },
-  shop: {
-    title: "shop.title",
-    count: "shop.count",
-    loading: "shop.loading",
-    error: "shop.error",
-    retry: "shop.retry",
-    empty: "shop.empty",
-  },
-  product: {
-    title: "product.title",
-    loading: "product.loading",
-    error: "product.error",
-    retry: "product.retry",
-    size: "product.size",
-    addToCart: "product.addToCart",
-    comingSoon: "product.comingSoon",
-  },
-  cart: {
-    empty: "cart.empty",
-    total: "cart.total",
-  },
-  account: {
-    title: "account.title",
-    placeholder: "account.placeholder",
-    language: "account.language",
-  },
-} as const;
-
-/** Union of every i18n key string, derived from I18N_KEYS. */
-export type I18nKey =
-  | (typeof I18N_KEYS)[keyof typeof I18N_KEYS][keyof (typeof I18N_KEYS)[keyof typeof I18N_KEYS]];
