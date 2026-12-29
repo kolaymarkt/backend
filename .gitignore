@@ -10,6 +10,11 @@ node_modules/
 docs/
 api-collection/
 
+# instructions and settings for AI assistants — local only
+CLAUDE.md
+AGENTS.md
+.claude/
+
 # turbo
 .turbo/
 

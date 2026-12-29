@@ -74,7 +74,7 @@ export default async function initial_data_seed({
   // --- publishable key ----------------------------------------------------
   // The `pk_` the mobile app and the second developer use. It is scoped by the
   // channels linked to it: without the link below it returns nothing.
-  // ⚠️ Not the admin JWT — both are called `token`. See CLAUDE.md, Store API.
+  // ⚠️ Not the admin JWT — both are called `token`.
   const {
     result: [publishableApiKey],
   } = await createApiKeysWorkflow(container).run({
