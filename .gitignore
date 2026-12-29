@@ -6,17 +6,10 @@ node_modules/
 .env.*
 !.env.example
 
-# local-only dev docs & tools — never deployed, kept out of git by choice
-docs/
-api-collection/
-
 # instructions and settings for AI assistants — local only
 CLAUDE.md
 AGENTS.md
 .claude/
-
-# turbo
-.turbo/
 
 # build output
 dist/
@@ -27,11 +20,6 @@ build/
 
 # medusa (backend)
 .medusa/
-
-# expo (mobile)
-.expo/
-*.orig.*
-web-build/
 
 # logs
 *.log

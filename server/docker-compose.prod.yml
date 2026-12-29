@@ -1,17 +1,18 @@
 # docker-compose.prod.yml — everything that runs on the server.
 #
 # Only Caddy can be reached from the internet, and the AWS firewall lets only port 443 (HTTPS)
-# through. Postgres, Redis and the
-# Medusa backend talk to each other on the internal Docker network only.
+# through. Postgres, Redis and the Medusa backend talk to each other on the internal Docker
+# network only.
 #
-# The secrets are NOT in this file. They come from `.env` next to it, which exists only on the
-# server. `${NAME:?}` means: if NAME is missing or empty, Docker stops with an error. So nothing
-# can start with an empty or a default password.
+# The secrets are NOT in this file. They come from `.env` in the top folder of the repository,
+# which exists only on the server. Run all commands from that folder, too.
+# `${NAME:?}` means: if NAME is missing or empty, Docker stops with an error. So nothing can start
+# with an empty or a default password.
 #
 # Create `.env` once per server:
 #
 #   cat > .env <<END
-#   COMPOSE_FILE=docker-compose.prod.yml
+#   COMPOSE_FILE=server/docker-compose.prod.yml
 #   DOMAIN=api.kolaymarkt.de
 #   POSTGRES_PASSWORD=$(openssl rand -hex 24)
 #   BACKEND_DB_PASSWORD=$(openssl rand -hex 24)
@@ -26,6 +27,11 @@
 # doesn't change them in the database.
 #
 # Then start everything:  docker compose up -d --build
+
+# ⚠️ Never change this name. Docker puts it in front of the names of the volumes, so the real database
+# is called kolay_pgdata. With another name, the shop would start with a new and empty database.
+name: kolay
+
 services:
   postgres:
     image: postgres:18-alpine
@@ -62,7 +68,7 @@ services:
 
   backend:
     build:
-      context: .
+      context: .. # the whole repository, because pnpm needs the package.json of every app
       dockerfile: apps/backend/Dockerfile
     restart: unless-stopped
     security_opt: ["no-new-privileges:true"] # no program inside can become root

@@ -202,6 +202,8 @@ export interface CatalogRecord {
   originCountry?: string;
 
   // --- Food information (LMIV, B31). Absent for non-food. ---
+  // The mobile app has its own copy of these fields and their types (medusaInterfaces.ts).
+  // If you rename one here, change it there too.
 
   ingredients?: FoodText;
   nutrition?: Nutrition;

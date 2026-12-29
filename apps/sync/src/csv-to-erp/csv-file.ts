@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { CsvRow } from '../types/csv-column.ts';
 
-/** The CSV that is used if you don't name another one with --csv. */
+/** The CSV that is used if you don't name another one with --csv. The docs folder is next to this repository. */
 export const DEFAULT_CSV = resolve(
-  import.meta.dirname, '../../../../docs/data/products/productswithgtin/products_sample.csv');
+  import.meta.dirname, '../../../../../docs/data/products/productswithgtin/products_sample.csv');
 
 /**
  * Opens a CSV file and returns its lines as objects:

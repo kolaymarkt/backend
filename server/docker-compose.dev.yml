@@ -1,7 +1,12 @@
-# docker-compose.dev.yml  (repo root)
+# docker-compose.dev.yml — Postgres and Redis on your own computer.
 #
 # Only for local development. The password is simple on purpose, so the ports are open for
 # this computer only (127.0.0.1), not for the whole network.
+
+# Docker puts this name in front of the names of the volumes. Without it, Docker takes the name of
+# the folder. If the folder is ever renamed, the local database would then seem to be empty.
+name: kolay
+
 services:
   postgres:
     image: postgres:18-alpine

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#013E2F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- a tied sack with an ear of wheat -->
-  <path fill="#FFFFFF" d="M24 21h16c9 7 14 16 14 25 0 8-5 11-11 11H21c-6 0-11-3-11-11 0-9 5-18 14-25z"/>
-  <path fill="#FFFFFF" d="M24 21c-2-4-4-7-6-11 5 2 7-2 14-2s9 4 14 2c-2 4-4 7-6 11z"/><path stroke="#8CC5A8" stroke-width="5" d="M25 21h14"/>
-  <path d="M32 51V32"/><path fill="#FDDE09" d="M32 36c-5 0-7-3-7-6 4 0 7 2 7 6zM32 36c5 0 7-3 7-6-4 0-7 2-7 6zM32 45c-5 0-7-3-7-6 4 0 7 2 7 6zM32 45c5 0 7-3 7-6-4 0-7 2-7 6z"/>
-</svg>

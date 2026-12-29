@@ -1,7 +1,6 @@
 # pnpm-workspace.yaml
 packages:
   - "apps/*"
-  - "packages/*"
 
 # pnpm 11+ reads all settings here (package.json "pnpm" field and .npmrc
 # settings are ignored). Dependency build scripts are strict: a package with a
